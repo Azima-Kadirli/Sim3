@@ -1,0 +1,39 @@
+﻿@model List<ArchitectGetVM>
+<div class="container">
+	<div class="row">
+		<div class="col-2">
+			<a class="btn btn-success" asp-action="Create">Create</a>
+		</div>
+		<table class="table table-striped">
+			<thead>
+				<tr>
+					<th scope="col">Id</th>
+					<th scope="col">FullName</th>
+					<th scope="col">Description</th>
+					<th scope="col">PositionName</th>
+					<th scope="col">SocialMedia</th>
+					<th scope="col">Image</th>
+					<th scope="col">Actions</th>
+				</tr>
+			</thead>
+			<tbody>
+				@foreach (var architect in Model)
+				{
+					<tr>
+						<th scope="row">@architect.Id</th>
+						<td>@architect.FullName</td>
+						<td>@architect.Description</td>
+						<td>@architect.PositionName</td>
+						<td>@architect.SocialMedia</td>
+						<td><img src="~/images/@architect.Image"/></td>
+						<td>
+							<a asp-action="Update" asp-route-id="@architect.Id" class="btn btn-warning">Update</a>
+							<a asp-action="Delete" asp-route-id="@architect.Id" class="btn btn-danger">Delete</a>
+						</td>
+					</tr>
+				}
+			</tbody>
+		</table>
+	</div>
+</div>
+
